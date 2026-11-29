@@ -23,3 +23,13 @@ class SignUp(BaseModel):
             raise ValueError("Password do not matched")
 
         return values
+
+class Product(BaseModel):
+
+    price :str
+    quantity: float
+
+    @computed_field()
+    @property
+    def total_price(self):
+        return self.price , self.quantity
